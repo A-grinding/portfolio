@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Dwivedi | Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #050510;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-color: #00f3ff; /* Cyan Neon */
+            --accent-glow: rgba(0, 243, 255, 0.4);
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-color);
+            transition: 0.3s;
+        }
+
+        a:hover {
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* --- UNIVERSE BACKGROUND ANIMATION --- */
+        .stars, .stars2, .stars3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: transparent;
+        }
+        
+        /* Generating stars using box-shadows for performance */
+        .stars { width: 1px; height: 1px; background: transparent; box-shadow: 10vw 10vh #fff, 20vw 20vh #fff, 30vw 15vh #fff, 40vw 40vh #fff, 80vw 10vh #fff, 90vw 80vh #fff, 50vw 50vh #fff; animation: animStar 50s linear infinite; }
+        .stars2 { width: 2px; height: 2px; background: transparent; box-shadow: 15vw 15vh #888, 25vw 25vh #888, 35vw 35vh #888, 85vw 85vh #888; animation: animStar 100s linear infinite; }
+
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(5, 5, 16, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        /* --- HERO --- */
+        #home {
+            text-align: left;
+            padding-top: 150px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* --- GRID LAYOUTS --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s, border-color 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card-subtitle {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            margin-top: 15px;
+            color: var(--text-muted);
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* --- SKILLS --- */
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            font-size: 1rem;
+        }
+
+        /* --- CONTACT --- */
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .nav-links { display: none; } /* Simplified for single file demo */
+            nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="stars2"></div>
+
+    <nav>
+        <div class="logo">ABHISHEK.DEV</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <h2 class="hero-subtitle">Hello, I am</h2>
+        <h1 class="hero-title">Abhishek Dwivedi</h1>
+        <p class="hero-desc">
+            Android App Developer & Data Science Enthusiast.<br>
+            Creating scalable applications with Kotlin, Flutter, and Python.
+        </p>
+        <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Current Focus</h3>
+                <p style="color: var(--text-muted);">
+                    I am a passionate developer with experience in Android Studio, Flutter, MySQL, and Firebase. I have qualified for JEE Mains and am currently pursuing dual degrees in technology and data science.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Education</h3>
+                <div style="margin-bottom: 20px;">
+                    <span class="card-subtitle">2024 - 2028 | IIT Guwahati (Online)</span>
+                    <strong>BSc Hons: Data Science and AI</strong>
+                </div>
+                <div>
+                    <span class="card-subtitle">2024 - 2028 | NIT Karnataka</span>
+                    <strong>B.Tech: Mining Engineering</strong>
+                </div>
+            </div>
+        </div>
+        
+        <h3 style="margin-top: 50px; margin-bottom: 20px;">Technical Skills</h3>
+        <div class="skills-wrapper">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Kotlin/Java</span>
+            <span class="skill-tag">Flutter & Dart</span>
+            <span class="skill-tag">Go</span>
+            <span class="skill-tag">SQL / MySQL</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">gRPC & Protobuf</span>
+            <span class="skill-tag">Firebase</span>
+            <span class="skill-tag">AWS</span>
+            <span class="skill-tag">Git/GitHub</span>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="card">
+            <h3>Technical Engineer</h3>
+            <span class="card-subtitle">Yaapt | August 2025 - December 2025</span>
+            <ul>
+                <li>Updating app User Interfaces to enhance User Experience (UX) and engagement.</li>
+                <li>Updating libraries and functions to ensure SDK 36 compliance.</li>
+                <li>Learned and implemented technologies like gRPC and Protobuf.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Healthigo</h3>
+                <span class="card-subtitle">Kotlin | Firebase | Google Fit API</span>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    A digital health system for NIT Karnataka.
+                </p>
+                <ul>
+                    <li>Doctor appointment booking & queue management.</li>
+                    <li>Restricted access to '@nitk.edu.in' domain via Firebase Auth.</li>
+                    <li>Integrates Google Fit API to display step counts.</li>
+                    <li>Stores prescriptions and history in Firestore.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Iris Health</h3>
+                <span class="card-subtitle">Flutter | Dart | Firestore | Bot</span>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    A cross-platform health app featuring "IryBot".
+                </p>
+                <ul>
+                    <li>Cross-platform app built with Flutter.</li>
+                    <li>Includes <strong>IryBot</strong>: A chatbot using key-value scoring to recommend doctors based on symptoms.</li>
+                    <li>Real-time database integration for patient records.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Icarus Aviation</h3>
+                <span class="card-subtitle">Python | MySQL</span>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    Backend-focused airline booking system.
+                </p>
+                <ul>
+                    <li>Manages flight numbers and dynamic pricing using RNG logic.</li>
+                    <li>Relational database storage for user bookings and cancellations.</li>
+                    <li>Uses MySQL Connector for Python-to-Database queries.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="grid-container">
+            <div class="contact-links">
+                <div class="contact-item">
+                    <span style="color: var(--accent-color);">EMAIL:</span>
+                    <a href="mailto:absk.dwvd@gmail.com">absk.dwvd@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span style="color: var(--accent-color);">PHONE:</span>
+                    <span>+91 9015590824</span>
+                </div>
+                <div class="contact-item">
+                    <span style="color: var(--accent-color);">GITHUB:</span>
+                    <a href="https://github.com/A-grinding" target="_blank">github.com/A-grinding</a>
+                </div>
+                <div class="contact-item">
+                    <span style="color: var(--accent-color);">LINKEDIN:</span>
+                    <a href="https://www.linkedin.com/in/abhishek-dwivedi-831066376/" target="_blank">LinkedIn Profile</a>
+                </div>
+            </div>
+        </div>
+        <footer style="margin-top: 50px; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
+            &copy; 2026 Abhishek Dwivedi. Built with Universe Theme.
+        </footer>
+    </section>
+
+    <script>
+        // Simple Intersection Observer for fade-in animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Apply animation style to cards
+        document.querySelectorAll('.card').forEach((card) => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
